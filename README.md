@@ -183,4 +183,8 @@ Claude Code deletes sessions older than 30 days by default. To keep a whole year
 
 ## License
 
-[MIT](LICENSE) © 2026 Alberto Galli. An unofficial fan project — not affiliated with Anthropic or Spotify.
+Code: [MIT](LICENSE) © 2026 Alberto Galli.
+
+Mascots: the images in `assets/mascots/` are non-commercial fan art of **Clawd**, Anthropic's character. They are not covered by the MIT license, and Clawd, Claude and Claude Code remain Anthropic's.
+
+An unofficial, free fan project — not affiliated with or endorsed by Anthropic or Spotify.
