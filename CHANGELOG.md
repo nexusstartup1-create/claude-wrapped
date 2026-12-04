@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- Liquid chrome finish on big numbers, the cover title, your personality name, tape bands, progress bars and buttons: a sky-and-horizon reflection, a bevel with specular highlights, real depth, a sweeping glare and a star glint. The reflection follows your mouse or the tilt of your phone. Each slide's colour stays on as a glow.
+- Liquid chrome finish on big numbers, the cover title, your personality name, tape bands, progress bars and buttons: a real environment reflection that bends around every letter and mirrors the slide's own colour on its lower half, a bevel with a studio highlight, a dark polished outline and real depth. No sliding sheen: the metal holds still, and the tapes and bars lean their reflection with your mouse or the tilt of your phone. Each slide's colour stays on as a glow.
 - New chrome share-card theme, now the default, with the same extruded, outlined metal lettering.
 - UI/UX pass: swipe left/right on phones, a glow on the side you tap, a one-time "tap / left / hold" hint, a keyboard legend on desktop (plus Home/End).
 - Text stays readable over the moving visuals; long project and skill names shrink or wrap instead of being cut off.
