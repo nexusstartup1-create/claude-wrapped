@@ -34,7 +34,7 @@ One command reads the Claude Code history already on your computer and turns it 
 ### How it looks and moves
 
 - 🌈 **Neon on deep black**: acid lime, hot magenta, electric cyan, voltage yellow, ultraviolet.
-- 🪩 **Liquid chrome**: big numbers, your personality name, the tape bands and the buttons are polished metal with a light sheen sweeping across.
+- 🪩 **Liquid chrome**: big numbers, your personality name, the tape bands and the buttons are bevelled, polished metal, with a horizon reflection that follows your mouse or the tilt of your phone.
 - 🗺️ **Live topographic visuals**: a morphing blob wrapped in contour lines that **pulses with the music** and glides to a new spot and color on every slide.
 - 💿 **Album-art covers**: every project and skill gets its own generated cover; your top 5 skills count down from 5 to 1.
 - ✍️ **Kinetic type**: headlines fly in word by word; big numbers leave an outlined echo trail.
