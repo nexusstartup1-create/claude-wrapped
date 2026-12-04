@@ -1,0 +1,14 @@
+{
+  "name": "claude-wrapped",
+  "version": "1.0.0",
+  "description": "Your year with Claude, told like a Wrapped story.",
+  "author": "Alberto Galli",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "wrapped": "node scripts/wrapped.mjs",
+    "demo": "node scripts/build-demo.mjs"
+  }
+}
