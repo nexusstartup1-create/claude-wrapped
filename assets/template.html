@@ -39,7 +39,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .nav:hover{background:rgba(255,255,255,.2)}
 @media (max-width:900px){.nav{display:none}}
 /* slides */
-.slide{position:absolute;inset:0;z-index:1;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transform:scale(1.06);filter:blur(6px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.2,1),filter .5s ease}
+.slide{position:absolute;inset:0;z-index:1;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transform:scale(1.06);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
 .slide.active{opacity:1;pointer-events:auto;transform:none;filter:none}
 .slide .shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .slide .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
@@ -200,7 +200,9 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .chr{position:relative;display:inline-block;padding:0 .06em;color:#fff;-webkit-text-fill-color:#fff;text-shadow:none;
   --ext:drop-shadow(0 .14cqw 0 #e7ecf2) drop-shadow(0 .2cqw 0 #8b95a3) drop-shadow(0 .26cqw 0 #3b414c) drop-shadow(0 1.1cqw 1.2cqw rgba(0,0,0,.45));
   filter:var(--ext)}
-.big .chr{--ext:drop-shadow(0 .2cqw 0 #eef2f6) drop-shadow(0 .3cqw 0 #9aa4b2) drop-shadow(0 .4cqw 0 #5d6571) drop-shadow(0 .5cqw 0 #2c313a) drop-shadow(0 1.6cqw 1.6cqw rgba(0,0,0,.5))}
+/* the depth and glow sit on a wrapper: chained after the SVG filter they would push the whole thing onto the CPU on every frame */
+.chr-o{display:inline-block;--ext:drop-shadow(0 .14cqw 0 #e7ecf2) drop-shadow(0 .2cqw 0 #8b95a3) drop-shadow(0 .26cqw 0 #3b414c) drop-shadow(0 1.1cqw 1.2cqw rgba(0,0,0,.45))}
+.big .chr,.big .chr-o{--ext:drop-shadow(0 .2cqw 0 #eef2f6) drop-shadow(0 .3cqw 0 #9aa4b2) drop-shadow(0 .4cqw 0 #5d6571) drop-shadow(0 .5cqw 0 #2c313a) drop-shadow(0 1.6cqw 1.6cqw rgba(0,0,0,.5))}
 .chrome-fill{background:var(--glare),var(--env-flat);background-size:260% 100%,100% 100%;background-position:var(--sx) 0,0 0;background-repeat:no-repeat}
 .tape.chr-tape{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 30%,rgba(0,0,0,.18) 70%,rgba(255,255,255,.55)),var(--env-flat)!important;background-size:100% 100%,100% 240%!important;background-position:0 0,50% var(--ey)!important;color:#0A0A0E!important;box-shadow:0 1.5cqw 5cqw rgba(0,0,0,.4),inset 0 .35cqw 0 #fff,inset 0 -.35cqw 0 rgba(0,0,0,.35)}
 .tape.chr-tape span{opacity:.4!important}
@@ -993,7 +995,8 @@ const Chrome = (() => {
     const sec = el.closest('.slide'), sbg = sec ? sec.style.getPropertyValue('--sbg').trim() : '';
     const floor = sbg && lum(sbg) > .18 ? sbg : lum(glow) > .18 ? glow : '#8FD3FF';
     it.img.setAttribute('href', env(floor, el.classList.contains('lite')));
-    el.style.filter = `url(#${id}) var(--ext) drop-shadow(0 0 ${el.closest('.big') ? 5.5 : 3.6}cqw color-mix(in srgb, ${lum(glow) > .18 ? glow : floor} 58%, transparent))`;
+    const o = document.createElement('span'); o.className = 'chr-o'; el.replaceWith(o); o.append(el); el.style.filter = `url(#${id})`;
+    o.style.filter = `var(--ext) drop-shadow(0 0 ${el.closest('.big') ? 5.5 : 3.6}cqw color-mix(in srgb, ${lum(glow) > .18 ? glow : floor} 58%, transparent))`;
     return it;
   }
   function size(it) {
@@ -1039,7 +1042,7 @@ const Player = (() => {
 
   function countUp(el) {
     el.querySelectorAll('[data-count]').forEach(n => { const to = +n.dataset.count || 0; const delay = parseFloat(getComputedStyle(n).animationDelay) || parseFloat(getComputedStyle(n.closest('.a,.pop') || n).animationDelay) || parseFloat(getComputedStyle(n.closest('.kin') || n).getPropertyValue('--d')) || 0;
-      if (STILL) { n.textContent = fmt(to); return; }
+      if (STILL || n.closest('.chr')) { n.textContent = fmt(to); return; }
       const dur = 1400, st = performance.now() + delay * 1000; n.textContent = '0';
       const step = now => { const k = Math.min(1, Math.max(0, (now - st) / dur)); const e = 1 - Math.pow(1 - k, 4); n.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step); });
