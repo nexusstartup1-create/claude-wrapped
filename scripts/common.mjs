@@ -53,7 +53,46 @@ export function newAgg() {
     linesWritten: 0, filesTouched: 0,
     entrypoints: {}, versions: {},
     firstPrompt: null, longestPrompt: null,
+    vocab: {}, lines: {},     // word -> count, short whole prompt -> count
   };
+}
+
+// Function words in the languages people prompt in most, left out of "your word of the year".
+const STOP = new Set(`the and for you that this with have are was but not can what all its it's i'm don't let's let
+from they will just your has had been were would could should there their them then than when where which who how why
+into out about also some more only very like make sure now get got use using want need one two its our does did doing
+here other any each these those such may might must shall over still while into onto per via yes yeah okay
+che non per una con del della delle dei degli nel nella nelle sul sulla sono come anche più piu questo questa questi
+quello quella quelli tutto tutti tutte ma se mi ti ci vi lo la le gli il un uno di da in su tra fra al alla alle allo
+ai agli è e' era sei sia ho hai ha abbiamo hanno fai fa poi però pero cosa dove quando perché perche quindi già gia
+ora qui così cosi solo molto ancora sempre mai essere fare stato stata vuoi voglio puoi può puo devi deve io tu lui lei
+noi voi loro mio mia tuo tua suo sua nostro questo cioè cioe dopo prima ecc etc
+los las por una con del para que como pero más mas este esta esto son está esta les sus muy todo
+les des une est pas pour que qui dans sur avec plus mais tout comme vous nous ont sont cette ces
+der die das und nicht ist ein eine mit für auf den dem des sie ich wir ihr auch noch wie
+uma com não para que por mais como mas são está isso este esta`.split(/\s+/));
+const WORD_RE = /\p{L}[\p{L}'’]*/gu;
+
+// Counts the words and short lines a person types, for "your word of the year". Long prompts are
+// usually pasted logs or code, so only prompts of up to 80 words count toward the words.
+function scoreVocab(A, prompt, words) {
+  const low = prompt.toLowerCase();
+  if (words <= 80) {
+    for (const w of low.match(WORD_RE) || []) {
+      const t = w.replace(/^(?:l|d|dell|dall|all|nell|sull|coll|un|quest|quell|c|s|m|t|v|n|j|qu)['’]/, '').replace(/['’]+$/, '');
+      if (t.length < 3 || t.length > 24 || STOP.has(t)) continue;
+      A.vocab[t] = (A.vocab[t] || 0) + 1;
+    }
+  }
+  if (words >= 1 && words <= 6 && !low.startsWith('/') && !/https?:|[\\/{}<>=`]/.test(low)) {
+    const line = low.replace(/\s+/g, ' ').replace(/^[\s"'“”‘’]+|[\s.!?,;:"'“”‘’…]+$/g, '');
+    if (line.length >= 2 && line.length <= 48) A.lines[line] = (A.lines[line] || 0) + 1;
+  }
+}
+
+// Drops one-off entries before a worker sends its maps back, to keep the messages small.
+export function pruneVocab(A) {
+  for (const k of ['vocab', 'lines']) for (const [w, n] of Object.entries(A[k] || {})) if (n < 2) delete A[k][w];
 }
 
 // Counts one human prompt into the aggregate: words, the receipts, questions, and ALL CAPS.
@@ -71,6 +110,7 @@ export function scorePrompt(A, prompt) {
   if (prompt.includes('?')) A.questions++;
   const letters = prompt.replace(/[^A-Za-z]/g, '');
   if (letters.length >= 12 && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.75) A.allCaps++;
+  scoreVocab(A, prompt, words);
   return words;
 }
 

@@ -6,7 +6,7 @@ argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
 
 # Claude Wrapped
 
-One command turns a person's Claude history into a Spotify Wrapped style story: up to 23 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
+One command turns a person's Claude history into a Spotify Wrapped style story: up to 25 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
 
 It reads two sources:
 
@@ -46,7 +46,7 @@ It reads two sources:
 
 ## What's in the story
 
-Cover, first prompt of the year (typed out), days active as twelve little calendars with the longest streak, a guess-the-hours quiz, hours with Claude, prompts and words (as a shelf of novels), top model reveal, top projects, the Claude app (chats, messages, artifacts, projects, files, longest chat; only with an export), most-played skills, Claude's toolbox, use-case "genres", languages, the Claude clock (peak hour and a time-of-day label), the biggest day, the receipts (please, thank you, "You're absolutely right", Esc presses), the API-price value of the year, a top-percent estimate, the Claude personality (12 types plus a four-letter code), and the share card.
+Cover, first prompt of the year (typed out), days active as twelve little calendars with the longest streak, a guess-the-hours quiz, hours with Claude, prompts and words (as a shelf of novels), top model reveal, top projects, the Claude app (chats, messages, artifacts, projects, files, longest chat; only with an export), most-played skills, Claude's toolbox, use-case "genres", languages, the Claude clock (peak hour and a time-of-day label), the biggest day, the receipts (please, thank you, "You're absolutely right", Esc presses), the word of the year and the short line sent most often (from the person's own prompts; page only, never on the share card), the API-price value of the year, a top-percent estimate, the Claude personality (12 types plus a four-letter code), and the share card.
 
 Slides without data are skipped. A chat-only Wrapped has no model, skills, tools, languages, value, or top-percent slides, because the export doesn't carry that data.
 

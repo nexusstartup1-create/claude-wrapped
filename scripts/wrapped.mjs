@@ -361,6 +361,10 @@ const data = {
     sorry: A.sorry || 0, swears: A.swears || 0, pushback: A.pushback || 0, interrupts: A.interrupts || 0, allCaps: A.allCaps || 0,
     questions: A.questions || 0, wow: A.wow || 0,
   },
+  vocab: (() => {
+    const words = top(A.vocab, 5), line = top(A.lines, 1)[0];
+    return { words, line: line && line.count >= 3 ? { text: line.name, count: line.count } : null };
+  })(),
   firstPrompt: A.firstPrompt ? { date: dayKey(new Date(A.firstPrompt.ts)), text: A.firstPrompt.text, project: A.firstPrompt.project } : null,
   entrypoints: A.entrypoints || {},
   personality: { key: persona.key, name: persona.name, tagline: persona.tagline, desc: persona.desc, colors: persona.colors, runnerUp: runnerUp.name,

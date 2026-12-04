@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- New slide: your word of the year, your next four most-typed words, and the short line you sent most often. Counted on your computer from prompts you typed (pasted logs and code are skipped); shown on the page only, never on the share card.
+
 ## 1.0.0
 
 First release.

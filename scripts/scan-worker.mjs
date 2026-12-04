@@ -3,7 +3,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, pruneVocab, scorePrompt, scoreReply } from './common.mjs';
 
 const { files, year } = workerData;
 
@@ -254,5 +254,6 @@ for (const f of files) {
   try { processFile(f); } catch (e) { /* skip unreadable file */ }
   parentPort.postMessage({ progress: 1 });
 }
+pruneVocab(A);
 A.filesTouched = fileSet.size; // only the count leaves the worker, never the paths
 parentPort.postMessage({ done: A, minuteMap });

@@ -25,7 +25,7 @@ One command reads the Claude Code history already on your computer and turns it 
 
 ### What you get
 
-- **Up to 24 full-screen slides** you tap through like a story: hours, prompts, days active, top model, top projects, most-played skills, Claude's toolbox, your genres, languages, your Claude clock, biggest day, the receipts, what your year was worth at API prices, and where you rank.
+- **Up to 25 full-screen slides** you tap through like a story: hours, prompts, days active, top model, top projects, most-played skills, Claude's toolbox, your genres, languages, your Claude clock, biggest day, the receipts, **your word of the year and the line you sent on repeat**, what your year was worth at API prices, and where you rank.
 - **Your Claude personality** — one of 12 types, each with its own **3D Clawd** in costume — revealed from a mystery silhouette.
 - **A guess-the-number quiz** before the big reveal.
 - **A soundtrack generated live** in the browser. No audio files.
@@ -60,8 +60,8 @@ Twelve personalities, one familiar face: **Clawd**, the little Claude Code critt
 
 | | | | | |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/slides/cover.jpg" width="150" alt="Cover"> | <img src="docs/slides/first.jpg" width="150" alt="First prompt"> | <img src="docs/slides/days.jpg" width="150" alt="Days active"> | <img src="docs/slides/hours.jpg" width="150" alt="Hours"> | <img src="docs/slides/model.jpg" width="150" alt="Top model"> |
-| Cover | First prompt | Days active | Hours | Top model |
+| <img src="docs/slides/cover.jpg" width="150" alt="Cover"> | <img src="docs/slides/first.jpg" width="150" alt="First prompt"> | <img src="docs/slides/vocab.jpg" width="150" alt="Word of the year"> | <img src="docs/slides/hours.jpg" width="150" alt="Hours"> | <img src="docs/slides/model.jpg" width="150" alt="Top model"> |
+| Cover | First prompt | Word of the year | Hours | Top model |
 | <img src="docs/slides/projects.jpg" width="150" alt="Top projects"> | <img src="docs/slides/skills.jpg" width="150" alt="Skills on repeat"> | <img src="docs/slides/usecases.jpg" width="150" alt="Genres"> | <img src="docs/slides/clock.jpg" width="150" alt="Claude clock"> | <img src="docs/slides/receipts.jpg" width="150" alt="The receipts"> |
 | Top projects | On repeat | Your genres | Claude clock | The receipts |
 | <img src="docs/slides/value.jpg" width="150" alt="Value at API prices"> | <img src="docs/slides/toppct.jpg" width="150" alt="Top percent"> | <img src="docs/slides/persona-tease.jpg" width="150" alt="Mystery silhouette"> | <img src="docs/slides/persona.jpg" width="150" alt="Personality reveal"> | <img src="docs/slides/summary.jpg" width="150" alt="Share card"> |
@@ -171,7 +171,7 @@ No dependencies, no build step, no API key. To re-render the mascots: `blender -
 
 ## Privacy
 
-Everything runs on your computer and nothing is uploaded. The page itself shows your first prompt of the year, project folder names and your longest chat's title — so look before you share the page. The share card leaves all of those out.
+Everything runs on your computer and nothing is uploaded. The page itself shows your first prompt of the year, your most-typed words and short line, project folder names and your longest chat's title — so look before you share the page. The share card leaves all of those out.
 
 ## Want a full year next time?
 
