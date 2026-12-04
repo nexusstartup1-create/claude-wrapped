@@ -182,7 +182,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 @keyframes drop{to{opacity:1;transform:none}}
 .dots{display:grid;grid-template-columns:repeat(40,1fr);gap:.55cqw}
 .dots i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.22}
-.dots i.me{opacity:1;background:var(--lime);animation:pulse 1.4s ease-in-out infinite;box-shadow:0 0 0 .6cqw var(--lime)}
+.dots i.me{opacity:1;background:var(--lime);box-shadow:0 0 0 .6cqw var(--lime)}
 .foot{font:500 2.4cqw/1.35 var(--mono);opacity:.65;margin-top:3cqw}
 .paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
 .paused .paused-ind{display:grid}
@@ -1020,8 +1020,11 @@ const Player = (() => {
   host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="color:${P[s.theme].fg};--sbg:${s.bg || P[s.theme].bg}">${s.html()}</section>`).join('');
   barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
   const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
+  // chrome lettering on every other slide that has a headline number or title: one chrome, one in plain colour
+  slides.filter(sl => sl.querySelector('.big, .chr')).forEach((sl, k) => { if (k % 2) { sl.classList.add('plain');
+    sl.querySelectorAll('.big').forEach(b => b.classList.remove('echo')); sl.querySelectorAll('.chr').forEach(c => c.classList.remove('chr', 'lite')); } });
   // big numbers get a liquid-chrome face; the coloured glow keeps each slide's accent
-  host.querySelectorAll('.big').forEach(b => { const glow = getComputedStyle(b).color; b.classList.remove('echo');
+  host.querySelectorAll('.slide:not(.plain) .big').forEach(b => { const glow = getComputedStyle(b).color; b.classList.remove('echo');
     const groups = [[]]; [...b.childNodes].forEach(nd => nd.nodeName === 'BR' ? groups.push([]) : groups[groups.length - 1].push(nd));
     b.textContent = ''; groups.forEach((g, gi) => { if (gi) b.append(document.createElement('br')); const w = document.createElement('span'); w.className = 'chr'; w.style.setProperty('--glow', glow); w.append(...g); b.append(w); });
     if (b.dataset.count != null) { const w = b.querySelector('.chr'); w.dataset.count = b.dataset.count; delete b.dataset.count; } });
