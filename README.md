@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.jpg" alt="Claude Wrapped: neon story slides with 3D mascots, top skills, personality and the share card" width="100%">
+<img src="docs/hero.jpg" alt="Claude Wrapped: neon story slides with 3D voxel Clawd mascots, top skills, personality and the share card" width="100%">
 
 # Claude Wrapped
 
@@ -26,7 +26,7 @@ One command reads the Claude Code history already on your computer and turns it 
 ### What you get
 
 - **Up to 24 full-screen slides** you tap through like a story: hours, prompts, days active, top model, top projects, most-played skills, Claude's toolbox, your genres, languages, your Claude clock, biggest day, the receipts, what your year was worth at API prices, and where you rank.
-- **Your Claude personality** — one of 12 types, each with its own **3D mascot** — revealed from a mystery silhouette.
+- **Your Claude personality** — one of 12 types, each with its own **3D Clawd** in costume — revealed from a mystery silhouette.
 - **A guess-the-number quiz** before the big reveal.
 - **A soundtrack generated live** in the browser. No audio files.
 - **A 1080×1920 share card** in four colors, with your mascot as the cover art. It leaves out your prompts, project names and chat titles, so it's safe to post.
@@ -45,7 +45,9 @@ One command reads the Claude Code history already on your computer and turns it 
 
 ## Meet the mascots
 
-Twelve personalities, twelve characters — modeled and rendered in Blender ([`tools/mascots.py`](tools/mascots.py)). You get the one that matches how you used Claude this year.
+Twelve personalities, one familiar face: **Clawd**, the little Claude Code critter, rebuilt in 3D voxels and dressed up for each type — hard hat, owl glasses, a giant pencil, a top hat. Modeled and rendered in Blender ([`tools/mascots.py`](tools/mascots.py)). You get the one that matches how you used Claude this year.
+
+<sub>Clawd is Anthropic's mascot; these are fan-made versions.</sub>
 
 | | | | | | |
 |:---:|:---:|:---:|:---:|:---:|:---:|
