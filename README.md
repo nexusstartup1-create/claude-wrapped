@@ -119,7 +119,7 @@ The page is one self-contained file: `~/claude-wrapped/claude-wrapped-<year>.htm
 
 ### Controls and URL options
 
-Tap right to go forward, left to go back, press and hold to pause. On desktop: `→` `←` `space`, `p` pause, `m` mute.
+Tap right (or swipe left) to go forward, tap left (or swipe right) to go back, press and hold to pause. On desktop: `→` `←` `space`, `p` pause, `m` mute, `Home` / `End` to jump to the start or the share card. With Reduce Motion turned on, the story skips the shake, flash and blur.
 
 | Add to the URL | Effect |
 |---|---|

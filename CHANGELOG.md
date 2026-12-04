@@ -2,6 +2,11 @@
 
 ## 1.1.0
 
+- UI/UX pass: swipe left/right on phones, a glow on the side you tap, a one-time "tap / left / hold" hint, a keyboard legend on desktop (plus Home/End).
+- Text stays readable over the moving visuals; long project and skill names shrink or wrap instead of being cut off.
+- Bigger genre and clock labels, larger personality bars, and a "you vs the average developer" bar on the value slide.
+- Save and Share confirm with a toast; Share copies the image where sharing isn't available.
+- Accessibility: larger touch targets, visible focus rings, inactive slides hidden from screen readers, and a calmer version for people who turn on Reduce Motion.
 - New slide: your word of the year, your next four most-typed words, and the short line you sent most often. Counted on your computer from prompts you typed (pasted logs and code are skipped); shown on the page only, never on the share card.
 
 ## 1.0.0
