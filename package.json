@@ -1,6 +1,6 @@
 {
   "name": "claude-wrapped",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Your year with Claude, told like a Wrapped story.",
   "author": "Alberto Galli",
   "type": "module",

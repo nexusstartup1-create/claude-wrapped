@@ -52,7 +52,7 @@ export function newAgg() {
     gitCommits: 0, gitPushes: 0, webSearches: 0, webFetches: 0, subagentsSpawned: 0, todoUpdates: 0,
     linesWritten: 0, filesTouched: 0,
     entrypoints: {}, versions: {},
-    firstPrompt: null, longestPrompt: null,
+    firstPrompt: null, lastPrompt: null, longestPrompt: null,
     vocab: {}, lines: {},     // word -> count, short whole prompt -> count
   };
 }
@@ -91,6 +91,12 @@ function scoreVocab(A, prompt, words) {
 }
 
 // Drops one-off entries before a worker sends its maps back, to keep the messages small.
+// the last prompt of the year worth showing: skip slash commands and the run that builds this page
+export function noteLast(A, ts, text, project) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!t || t.startsWith('/') || /claude-wrapped/i.test(t)) return;
+  if (!A.lastPrompt || ts > A.lastPrompt.ts) A.lastPrompt = { ts, text: t.slice(0, 160), project };
+}
 export function pruneVocab(A) {
   for (const k of ['vocab', 'lines']) for (const [w, n] of Object.entries(A[k] || {})) if (n < 2) delete A[k][w];
 }
@@ -101,8 +107,8 @@ export function scorePrompt(A, prompt) {
   const words = wordCount(prompt);
   A.promptWords += words;
   const low = prompt.toLowerCase();
-  if (/\b(please|pls|plz)\b/.test(low)) A.please++;
-  if (/\b(thank you|thanks|thx|ty|appreciate it)\b/.test(low)) A.thanks++;
+  if (/\b(please|pls|plz|per ?favore|per piacere|ti prego|por favor|bitte|s'il (?:te|vous) pla[iî]t)\b/.test(low)) A.please++;
+  if (/\b(thank you|thanks|thx|ty|appreciate it|grazie|gracias|merci|danke|obrigad[oa])\b/.test(low)) A.thanks++;
   if (/\b(sorry|my bad|apologies)\b/.test(low)) A.sorry++;
   if (/\b(wtf|wth|ffs|fuck\w*|shit\w*|damn\w*|goddamn|ugh+|bruh)\b/.test(low)) A.swears++;
   if (/\b(that'?s wrong|still (not|broken|doesn'?t|isn'?t)|not what i (asked|wanted)|doesn'?t work|try again|you broke|nope)\b/.test(low)) A.pushback++;

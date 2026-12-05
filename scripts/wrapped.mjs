@@ -2,7 +2,7 @@
 // Claude Wrapped: reads your local Claude Code history and builds a
 // Wrapped-style story page. Everything stays on this computer.
 //
-//   node wrapped.mjs [--year 2026] [--name Alex] [--chat <claude.ai export .zip or folder>] [--out <dir>] [--no-open]
+//   node wrapped.mjs [--year 2026] [--name Alex] [--lang it|en] [--chat <claude.ai export .zip or folder>] [--out <dir>] [--no-open]
 //
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,6 +20,8 @@ const argv = process.argv.slice(2);
 const arg = (name, def) => { const i = argv.indexOf('--' + name); return i === -1 ? def : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 const YEAR = Number(arg('year', new Date().getFullYear()));
 const OPEN = !argv.includes('--no-open');
+// page language: --lang it|en; without it the page follows the browser's language (and ?lang= in the URL)
+const LANG = (v => (v && v !== true ? (String(v).toLowerCase().startsWith('it') ? 'it' : 'en') : undefined))(arg('lang', null));
 const CHAT = (v => (v && v !== true ? String(v) : null))(arg('chat', null));
 const OUT_DIR = path.resolve(String(arg('out', path.join(os.homedir(), 'claude-wrapped'))));
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
@@ -87,6 +89,7 @@ function mergeAgg(acc, p) {
     else if (Array.isArray(v) && k === 'sessions') acc[k] = (acc[k] || []).concat(v);
     else if (Array.isArray(v)) acc[k] = (acc[k] || new Array(v.length).fill(0)).map((x, i) => x + v[i]);
     else if (k === 'firstPrompt') { if (v && (!acc[k] || v.ts < acc[k].ts)) acc[k] = v; }
+    else if (k === 'lastPrompt') { if (v && (!acc[k] || v.ts > acc[k].ts)) acc[k] = v; }
     else if (k === 'longestPrompt') { if (v && (!acc[k] || v.words > acc[k].words)) acc[k] = v; }
     else if (v && typeof v === 'object') {
       acc[k] ||= {};
@@ -122,6 +125,7 @@ try {
     const dd = (A.days[k] ||= { prompts: 0, msgs: 0, minutes: 0, tokens: 0, sessions: 0, history: true });
     dd.prompts++; A.prompts++; extraPrompts++;
     A.hours[d.getHours()]++; A.weekdays[d.getDay()]++;
+    if (!t.startsWith('/') && !/claude-wrapped/i.test(t) && (!A.lastPrompt || d.getTime() > A.lastPrompt.ts)) A.lastPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
     if (!A.firstPrompt || d.getTime() < A.firstPrompt.ts) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
   }
 } catch {}
@@ -333,7 +337,7 @@ const codeFirstDay = codeDayKeys[0] || null;
 const coverageGap = codeFirstDay ? Math.round((new Date(codeFirstDay) - new Date(yearStart)) / 864e5) : 0;
 
 const data = {
-  version: 1, year: YEAR, name, generatedAt: new Date().toISOString(),
+  version: 1, year: YEAR, name, generatedAt: new Date().toISOString(), lang: LANG,
   coverage: { firstDay, lastDay: activeDayKeys.at(-1) || null, codeFirstDay, partial: coverageGap > 20, fromHistoryDays: extraDays, files: totalFiles, chat: !!chat },
   totals: {
     sessions: sessionsMain.length + (A.extraSessions || 0), prompts: A.prompts || 0, replies: A.assistantTurns || 0,
@@ -366,6 +370,7 @@ const data = {
     return { words, line: line && line.count >= 3 ? { text: line.name, count: line.count } : null };
   })(),
   firstPrompt: A.firstPrompt ? { date: dayKey(new Date(A.firstPrompt.ts)), text: A.firstPrompt.text, project: A.firstPrompt.project } : null,
+  lastPrompt: A.lastPrompt && A.lastPrompt.ts > (A.firstPrompt?.ts || 0) ? { date: dayKey(new Date(A.lastPrompt.ts)), text: A.lastPrompt.text, project: A.lastPrompt.project } : null,
   entrypoints: A.entrypoints || {},
   personality: { key: persona.key, name: persona.name, tagline: persona.tagline, desc: persona.desc, colors: persona.colors, runnerUp: runnerUp.name,
     code, legend: code.split('').map(c => ({ letter: c, word: codeLegend[c][0], line: codeLegend[c][1] })),
@@ -398,7 +403,8 @@ console.log(htmlPath);
 
 if (OPEN) {
   try {
-    if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '', htmlPath], { detached: true, stdio: 'ignore' }).unref();
+    // explorer hands the file to the default browser; unlike `cmd /c start` it is safe with spaces and & in the path
+    if (process.platform === 'win32') spawn('explorer.exe', [htmlPath], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
     else if (process.platform === 'darwin') spawn('open', [htmlPath], { detached: true, stdio: 'ignore' }).unref();
     else spawn('xdg-open', [htmlPath], { detached: true, stdio: 'ignore' }).unref();
   } catch {}

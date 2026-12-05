@@ -3,7 +3,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, pruneVocab, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, pruneVocab, scorePrompt, scoreReply, noteLast } from './common.mjs';
 
 const { files, year } = workerData;
 
@@ -42,7 +42,7 @@ function projectName(cwd) {
   if (!cwd) return null;
   // Worktrees live under <repo>/.claude/worktrees/<name>; credit the repo.
   const root = cwd.split(/[\\/]\.claude[\\/]worktrees[\\/]/)[0];
-  return path.basename(root).replace(/[-_][0-9a-f]{6,}$/i, '') || null;
+  return (root.includes('\\') ? path.win32 : path.posix).basename(root).replace(/[-_][0-9a-f]{6,}$/i, '') || null;
 }
 
 function humanText(content) {
@@ -247,6 +247,7 @@ function handleLine(line, S, isSub, touch) {
   if (S.textPrompts < 3) { S.text += ' ' + prompt.slice(0, 1500); S.textPrompts++; }
   const snippet = prompt.replace(/\s+/g, ' ').slice(0, 160);
   if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: snippet, project: projectName(S.cwd) };
+  noteLast(A, ts, prompt, projectName(S.cwd));
   if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
 }
 

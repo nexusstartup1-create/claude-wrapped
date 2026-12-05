@@ -1,12 +1,12 @@
 ---
 name: claude-wrapped
 description: Use when someone says "claude wrapped", "/claude-wrapped", "my Claude Wrapped", "my year with Claude", "my year in Claude Code", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds a Wrapped-style story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card. Nothing is uploaded.
-argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
+argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex] [--lang it|en]
 ---
 
 # Claude Wrapped
 
-One command turns a person's Claude history into a Spotify Wrapped style story: up to 25 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
+One command turns a person's Claude history into a Spotify Wrapped style story: up to 29 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
 
 It reads two sources:
 
@@ -28,7 +28,7 @@ It reads two sources:
    - If they say they downloaded their export but didn't give a path, look for the newest `data-*.zip` in their Downloads folder, tell them which file you found, and confirm before using it. It holds their private chats.
    - Otherwise run without `--chat`. Don't ask about an export unless step 3 finds no Claude Code history.
 
-3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
+3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`, `--lang`). The page follows the browser's language (English or Italian) unless `--lang` is given; if the user writes to you in Italian, pass `--lang it`. The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
 
    ```bash
    node "<this skill folder>/scripts/wrapped.mjs" [--chat "<export path>"]
@@ -46,16 +46,16 @@ It reads two sources:
 
 ## What's in the story
 
-Cover, first prompt of the year (typed out), days active as twelve little calendars with the longest streak, a guess-the-hours quiz, hours with Claude, prompts and words (as a shelf of novels), top model reveal, top projects, the Claude app (chats, messages, artifacts, projects, files, longest chat; only with an export), most-played skills, Claude's toolbox, use-case "genres", languages, the Claude clock (peak hour and a time-of-day label), the biggest day, the receipts (please, thank you, "You're absolutely right", Esc presses), the word of the year and the short line sent most often (from the person's own prompts; page only, never on the share card), the API-price value of the year, a top-percent estimate, the Claude personality (12 types plus a four-letter code), and the share card.
+Cover, first prompt of the year (typed out), days active as twelve little calendars, the biggest month, the longest streak, a guess-the-hours quiz, hours with Claude, prompts and words (as a shelf of novels), top model reveal, top projects, the Claude app (chats, messages, artifacts, projects, files, longest chat; only with an export), most-played skills, Claude's toolbox, use-case "genres", languages, the Claude clock (peak hour and a time-of-day label), the biggest day, the receipts ("You're absolutely right", Esc presses, questions), manners (please and thank you), the word of the year and the short line sent most often (from the person's own prompts; page only, never on the share card), the API-price value of the year, a top-percent estimate, the latest prompt of the year, the Claude personality (12 types plus a four-letter code, each with its own soundtrack), and the share card: 9:16 or 1:1 image, a 15-second video, and a "you vs a friend" comparison from a short code.
 
 Slides without data are skipped. A chat-only Wrapped has no model, skills, tools, languages, value, or top-percent slides, because the export doesn't carry that data.
 
-Controls: tap the right side to go forward, the left side to go back, press and hold to pause. Arrow keys, space, `p` (pause), and `m` (mute) work on desktop. `?mute=1` on the URL starts muted. `?demo=1` shows sample data. `?slide=<id>` opens on one slide and holds it. `?still=1` skips animations (for screenshots).
+Controls: tap the right side to go forward, the left side to go back, press and hold to pause. Arrow keys, space, `p` (pause), and `m` (mute) work on desktop. `?mute=1` on the URL starts muted. `?demo=1` shows sample data. `?slide=<id>` opens on one slide and holds it. `?still=1` skips animations (for screenshots). `?lang=it|en` picks the language, `?theme=light` the light theme.
 
 ## Privacy
 
 - The scan reads `~/.claude/projects/**.jsonl`, `~/.claude/history.jsonl`, and `~/.claude/stats-cache.json` (or `CLAUDE_CONFIG_DIR` if set), plus the export file they point it at. Nothing leaves the machine.
-- The page shows the first prompt of the year, project folder names, and the title of their longest chat. The share card never shows prompt text, project names, or chat titles, so it's safe to post.
+- The page shows the first and latest prompt of the year, project folder names, and the title of their longest chat. The friend code carries only headline numbers, the top model, the top skill and the personality. The share card never shows prompt text, project names, or chat titles, so it's safe to post.
 - Say so if they ask whether it's safe to share.
 
 ## Files

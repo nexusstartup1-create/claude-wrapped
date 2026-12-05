@@ -25,11 +25,14 @@ One command reads the Claude Code history already on your computer and turns it 
 
 ### What you get
 
-- **Up to 25 full-screen slides** you tap through like a story: hours, prompts, days active, top model, top projects, most-played skills, Claude's toolbox, your genres, languages, your Claude clock, biggest day, the receipts, **your word of the year and the line you sent on repeat**, what your year was worth at API prices, and where you rank.
+- **Up to 29 full-screen slides** you tap through like a story: hours, prompts, days active, **your biggest month**, **your longest streak**, top model, top projects, most-played skills, Claude's toolbox, your genres, languages, your Claude clock, biggest day, the receipts, **your word of the year and the line you sent on repeat**, **every please and thank you**, what your year was worth at API prices, where you rank, and **your latest prompt of the year**.
 - **Your Claude personality** — one of 12 types, each with its own **3D Clawd** in costume — revealed from a mystery silhouette.
 - **A guess-the-number quiz** before the big reveal.
-- **A soundtrack generated live** in the browser. No audio files.
-- **A 1080×1920 share card** in five finishes (liquid chrome is the default), with your mascot as the cover art. It leaves out your prompts, project names and chat titles, so it's safe to post.
+- **A soundtrack generated live** in the browser, with its own groove for each personality. No audio files.
+- **A share card** in 9:16 or 1:1 and five finishes (liquid chrome is the default), with your mascot as the cover art. It leaves out your prompts, project names and chat titles, so it's safe to post.
+- **A 15-second vertical video** of your year, ready for Stories and TikTok.
+- **You vs a friend**: swap a short code and see both years side by side.
+- **English or Italian**, and a **light theme** if you prefer it.
 
 ### How it looks and moves
 
@@ -67,6 +70,8 @@ Twelve personalities, one familiar face: **Clawd**, the little Claude Code critt
 | Top projects | On repeat | Your genres | Claude clock | The receipts |
 | <img src="docs/slides/value.jpg" width="150" alt="Value at API prices"> | <img src="docs/slides/toppct.jpg" width="150" alt="Top percent"> | <img src="docs/slides/persona-tease.jpg" width="150" alt="Mystery silhouette"> | <img src="docs/slides/persona.jpg" width="150" alt="Personality reveal"> | <img src="docs/slides/summary.jpg" width="150" alt="Share card"> |
 | The bill you didn't pay | How you stack up | Who are you? | Your personality | Share card |
+| <img src="docs/slides/months.jpg" width="150" alt="Biggest month"> | <img src="docs/slides/streak.jpg" width="150" alt="Longest streak"> | <img src="docs/slides/manners.jpg" width="150" alt="Manners"> | <img src="docs/slides/last.jpg" width="150" alt="Latest prompt"> | <img src="docs/slides/light.jpg" width="150" alt="Light theme, in Italian"> |
+| Biggest month | Longest streak | Please & thank you | Latest prompt | Light theme, in Italian |
 
 <sub>Screenshots use the built-in sample data of a made-up user. Yours will show your own numbers.</sub>
 
@@ -114,6 +119,7 @@ node ~/.claude/skills/claude-wrapped/scripts/wrapped.mjs
 | `--name Alex` | The name on the cover and the card (default: your git name) |
 | `--chat <export.zip>` | Add your claude.ai chats from a data export |
 | `--out <folder>` | Where to write the page (default `~/claude-wrapped/`) |
+| `--lang it` | Italian or English (default: your browser's language) |
 | `--no-open` | Don't open the browser |
 
 The page is one self-contained file: `~/claude-wrapped/claude-wrapped-<year>.html`. Open it again any time.
@@ -128,6 +134,8 @@ Tap right (or swipe left) to go forward, tap left (or swipe right) to go back, p
 | `?mute=1` | Start muted |
 | `?slide=<id>` | Open on one slide and hold it (`hours`, `skills`, `persona`, `summary`, …) |
 | `?still=1` | Skip every animation to its last frame (for screenshots) |
+| `?lang=it` | Show the story in Italian (`en` for English) |
+| `?theme=light` | Light theme (also a switch on the cover) |
 
 ## Add your Claude app chats
 
@@ -172,7 +180,7 @@ No dependencies, no build step, no API key. To re-render the mascots: `blender -
 
 ## Privacy
 
-Everything runs on your computer and nothing is uploaded. The page itself shows your first prompt of the year, your most-typed words and short line, project folder names and your longest chat's title — so look before you share the page. The share card leaves all of those out.
+Everything runs on your computer and nothing is uploaded. The page itself shows your first and latest prompt of the year, your most-typed words and short line, project folder names and your longest chat's title — so look before you share the page. The share card and the video leave all of those out, and the friend code carries only your headline numbers, top model, top skill and personality.
 
 ## Want a full year next time?
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+- Four new slides: your biggest month (with twelve bars for the year), your longest streak, your manners (every "please" and "thank you", in English, Italian, Spanish, French, German and Portuguese), and your latest prompt of the year, typed out like the first one.
+- Export a 15-second vertical video of your year (MP4 where the browser can record it, WebM otherwise), with the soundtrack if the sound is on.
+- Square 1:1 share card next to the 9:16 one.
+- You vs a friend: swap a short code (headline numbers only, no prompts or project names) and see both years side by side, with a score.
+- The whole story in Italian too. It follows the browser's language; `--lang it|en` or `?lang=` picks one.
+- Light theme, switched from the cover or with `?theme=light`.
+- Every personality gets its own soundtrack: tempo, chords and bass line.
+- The mascot hops on the personality reveal and waves on the breakdown.
+- Windows: the page opens with Explorer (safe with spaces in the path), and projects from Windows paths are named right on any system.
+
 ## 1.1.0
 
 - Liquid chrome finish on big numbers, the cover title, your personality name, tape bands, progress bars and buttons: a real environment reflection that bends around every letter and mirrors the slide's own colour on its lower half, a bevel with a studio highlight, a dark polished outline and real depth. No sliding sheen: the metal holds still, and the tapes and bars lean their reflection with your mouse or the tilt of your phone. Each slide's colour stays on as a glow.
